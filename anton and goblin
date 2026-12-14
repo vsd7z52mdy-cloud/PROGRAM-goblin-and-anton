@@ -1,0 +1,109 @@
+using System;
+
+internal class Program
+{
+    static void Main(string[] args)
+    {
+        Warrior Anton = new Warrior();
+        Sword Mech = new Sword();
+        Goblin Goblin = new Goblin();
+
+        Anton.Name = "Антон";
+        Anton.Health = 120;
+        Anton.Strength = 25;
+
+        Mech.Name = "Ланкастер";
+        Anton.Podnyat(Mech);
+
+        Goblin.Name = "Гоблин";
+        Goblin.Health = 80;
+        Goblin.Strength = 15;
+
+        while (Anton.Health > 0 && Goblin.Health > 0)
+        {
+            Anton.Attack(Goblin);
+
+            if (Goblin.Health > 0)
+            {
+                Goblin.Attack(Anton);
+            }
+        }
+
+        if (Anton.Health > 0)
+        {
+            Console.WriteLine("Победил Антон");
+        }
+        else
+        {
+            Console.WriteLine("Победил Гоблин");
+        }
+    }
+}
+
+public class Sword
+{
+    public string Name;
+}
+
+public class Warrior
+{
+    public string Name;
+    public int Strength;
+    private int health;
+
+    public int Health
+    {
+        get { return health; }
+        set
+        {
+            if (value < 0)
+            {
+                health = 0;
+            }
+            else
+            {
+                health = value;
+            }
+        }
+    }
+
+    public void Podnyat(Sword mech)
+    {
+        Console.WriteLine(Name + " поднял " + mech.Name);
+    }
+
+    public void Attack(Goblin goblin)
+    {
+        goblin.Health = goblin.Health - Strength;
+        Console.WriteLine("Здоровье " + goblin.Name + " = " + goblin.Health);
+    }
+}
+
+public class Goblin
+{
+    public string Name;
+    public int Strength;
+    private int health;
+
+    public int Health
+    {
+        get { return health; }
+        set
+        {
+            if (value < 0)
+            {
+                health = 0;
+            }
+            else
+            {
+                health = value;
+            }
+        }
+    }
+
+    public void Attack(Warrior anton)
+    {
+        anton.Health = anton.Health - Strength;
+        Console.WriteLine("Здоровье " + anton.Name + " = " + anton.Health);
+    }
+}
